@@ -134,6 +134,8 @@ The report tells you what is wrong. If you want our team to fix it, or to check 
 - [Magento security audit](https://www.mconnectmedia.com/magento-security-audit)
 - [Magento speed optimization](https://www.mconnectmedia.com/magento-speed-optimization)
 
+If a check keeps failing because of a custom module, our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team can fix it or write a replacement.
+
 ## More free extensions from M-Connect Media
 
 - Magento 2 Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
