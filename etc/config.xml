@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_store_health_check>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <thresholds>
+                <table_rows>1000000</table_rows>
+                <table_size_mb>1024</table_size_mb>
+                <log_size_mb>500</log_size_mb>
+            </thresholds>
+        </mconnect_store_health_check>
+    </default>
+</config>

@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        Add your own check from another module:
+        <type name="Mconnect\StoreHealthCheck\Model\CheckPool">
+            <arguments>
+                <argument name="checks" xsi:type="array">
+                    <item name="my_check" xsi:type="object">Vendor\Module\Model\MyCheck</item>
+                </argument>
+            </arguments>
+        </type>
+        The class must implement Mconnect\StoreHealthCheck\Api\CheckInterface.
+    -->
+    <type name="Mconnect\StoreHealthCheck\Model\CheckPool">
+        <arguments>
+            <argument name="checks" xsi:type="array">
+                <item name="cron_last_run" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\CronLastRun</item>
+                <item name="cron_stuck" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\CronStuck</item>
+                <item name="cron_errors" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\CronErrors</item>
+                <item name="indexers" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\Indexers</item>
+                <item name="cache_types" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\CacheTypes</item>
+                <item name="deploy_mode" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\DeployMode</item>
+                <item name="admin_url" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\AdminUrl</item>
+                <item name="admin_2fa" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\AdminTwoFactor</item>
+                <item name="magento_version" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\MagentoVersion</item>
+                <item name="php_version" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\PhpVersion</item>
+                <item name="large_tables" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\LargeTables</item>
+                <item name="log_files" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\LogFiles</item>
+                <item name="inactive_admins" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\InactiveAdmins</item>
+                <item name="search_engine" xsi:type="object">Mconnect\StoreHealthCheck\Model\Check\SearchEngine</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\StoreHealthCheck\Console\Command\HealthCommand">
+        <arguments>
+            <argument name="runner" xsi:type="object">Mconnect\StoreHealthCheck\Model\Runner\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectHealthCommand" xsi:type="object">Mconnect\StoreHealthCheck\Console\Command\HealthCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

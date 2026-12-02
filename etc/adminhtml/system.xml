@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mconnect" translate="label" sortOrder="900">
+            <label>M-Connect Media</label>
+        </tab>
+        <section id="mconnect_store_health_check" translate="label" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+            <class>separator-top</class>
+            <label>Store Health Check</label>
+            <tab>mconnect</tab>
+            <resource>Mconnect_StoreHealthCheck::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turns the report page in System > Tools > Store Health Check on or off. The command "bin/magento mconnect:health" always works.</comment>
+                </field>
+            </group>
+            <group id="thresholds" translate="label" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Thresholds</label>
+                <field id="table_rows" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Large table: rows</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Warn when a watched table has more rows than this. Default 1000000.</comment>
+                </field>
+                <field id="table_size_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Large table: size in MB</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Warn when a watched table (data plus indexes) is larger than this. Default 1024 (1 GB).</comment>
+                </field>
+                <field id="log_size_mb" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Log file: size in MB</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Warn when a file in var/log is larger than this. Default 500.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

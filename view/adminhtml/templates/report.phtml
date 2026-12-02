@@ -1,0 +1,58 @@
+<?php
+/**
+ * @var \Mconnect\StoreHealthCheck\Block\Adminhtml\Report $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if (!$block->isEnabled()): ?>
+    <div class="message message-notice notice">
+        <div>
+            <?= $escaper->escapeHtml(__('Store Health Check is disabled in settings.')) ?>
+            <a href="<?= $escaper->escapeUrl($block->getSettingsUrl()) ?>"><?= $escaper->escapeHtml(__('Open settings')) ?></a>
+        </div>
+    </div>
+<?php else: ?>
+    <?php $rows = $block->getRows(); ?>
+    <?php $summary = $block->getSummary(); ?>
+    <div class="admin__page-section-content">
+        <a class="action-primary" href="<?= $escaper->escapeUrl($block->getRunAgainUrl()) ?>"><?= $escaper->escapeHtml(__('Run again')) ?></a>
+    </div>
+    <p>
+        <?= $escaper->escapeHtml(__('OK: %1, WARN: %2, FAIL: %3. This report only reads data. It changes nothing.', $summary['OK'], $summary['WARN'], $summary['FAIL'])) ?>
+    </p>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Check')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Result')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('How to fix')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($rows as $row): ?>
+                <?php
+                $severity = 'grid-severity-notice';
+                if ($row['status'] === 'FAIL') {
+                    $severity = 'grid-severity-critical';
+                } elseif ($row['status'] === 'WARN') {
+                    $severity = 'grid-severity-major';
+                }
+                ?>
+                <tr>
+                    <td><span class="<?= $escaper->escapeHtmlAttr($severity) ?>"><span><?= $escaper->escapeHtml($row['status']) ?></span></span></td>
+                    <td><?= $escaper->escapeHtml($row['label']) ?><br><small><?= $escaper->escapeHtml($row['code']) ?></small></td>
+                    <td><?= $escaper->escapeHtml($row['message']) ?></td>
+                    <td>
+                        <?= $escaper->escapeHtml($row['fix_hint']) ?>
+                        <?php if (!empty($row['guide_url'])): ?>
+                            <br><a href="<?= $escaper->escapeUrl($row['guide_url']) ?>" target="_blank" rel="noopener noreferrer"><?= $escaper->escapeHtml(__('Guide')) ?></a>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

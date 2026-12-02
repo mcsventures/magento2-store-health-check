@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_StoreHealthCheck::report" title="Store Health Check" translate="title" module="Mconnect_StoreHealthCheck" sortOrder="200" parent="Magento_Backend::system_tools" action="mconnect_healthcheck/report/index" resource="Mconnect_StoreHealthCheck::report"/>
+    </menu>
+</config>

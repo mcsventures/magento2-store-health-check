@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Mconnect\StoreHealthCheck\Block\Adminhtml\Report" name="mconnect.storehealthcheck.report" template="Mconnect_StoreHealthCheck::report.phtml"/>
+        </referenceContainer>
+    </body>
+</page>
