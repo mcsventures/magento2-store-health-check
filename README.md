@@ -83,6 +83,31 @@ Admin access to the report page is controlled by the ACL resource `Mconnect_Stor
 | Tested on | 2.4.8 and 2.4.9 |
 | PHP | 7.4 or later (any version your Magento release supports) |
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Store Health Check for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Store Health Check for Magento 2: The health report in the admin](docs/health-report.png)
+*The health report in the admin* System, Tools, Store Health Check runs 14 checks and marks each OK, WARN or FAIL with a plain fix. Here cron has stopped, and three warnings flag developer mode, the admin path and 2FA.
+
+![Store Health Check for Magento 2: The same report in the terminal](docs/health-cli.png)
+*The same report in the terminal* bin/magento mconnect:health prints the same checks as a table, with the commands to run for each problem. It only reads data and changes nothing on the store.
+
+![Store Health Check for Magento 2: JSON output for monitoring](docs/health-json.png)
+*JSON output for monitoring* Add --format=json to feed the results into a monitoring script. The command exits with code 1 when any check fails, so a cron job can send an alert.
+
+![Store Health Check for Magento 2: Set your own size limits](docs/health-settings.png)
+*Set your own size limits* Choose when a table counts as large, by rows or megabytes, and when a log file is too big. The defaults are one million rows, 1 GB per table and 500 MB per log.
+
+![Store Health Check for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash
