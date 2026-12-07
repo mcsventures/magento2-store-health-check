@@ -171,6 +171,8 @@ If a check keeps failing because of a custom module, our [Magento module develop
 
 - Cron Watchdog: [GitHub](https://github.com/mcsventures/magento2-cron-watchdog) | [Product page](https://www.mconnectmedia.com/magento-2-cron-watchdog.html)
 
+- Security Headers: [GitHub](https://github.com/mcsventures/magento2-security-headers) | [Product page](https://www.mconnectmedia.com/magento-2-security-headers.html)
+
 All our Magento 2 extensions: https://www.mconnectmedia.com/magento-2-extensions.html
 
 ## License
