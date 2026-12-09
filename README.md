@@ -175,6 +175,8 @@ If a check keeps failing because of a custom module, our [Magento module develop
 
 - Log and DB Cleaner: [GitHub](https://github.com/mcsventures/magento2-log-db-cleaner) | [Product page](https://www.mconnectmedia.com/magento-2-log-db-cleaner.html)
 
+- Layered Navigation Noindex: [GitHub](https://github.com/mcsventures/magento2-layered-nav-noindex) | [Product page](https://www.mconnectmedia.com/magento-2-layered-nav-noindex.html)
+
 All our Magento 2 extensions: https://www.mconnectmedia.com/magento-2-extensions.html
 
 ## License
